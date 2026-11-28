@@ -11,6 +11,36 @@
   "name": "custom-footer",
   "type": "footer",
   "sections": {
+    "179588152294059621": {
+      "type": "apps",
+      "blocks": {
+        "eu_widerruf_button_button_yiQFAi": {
+          "type": "shopify://apps/eu-widerruf-button/blocks/button/019b2ca9-9838-7858-9694-3a8051afa76e",
+          "settings": {
+            "show_heading": true,
+            "heading": "-",
+            "description": "-",
+            "form_color": "#000000",
+            "button_text": "Cancel contract",
+            "button_style": "filled",
+            "button_size": "medium",
+            "button_bg_color": "#000000",
+            "button_text_color": "#FFFFFF",
+            "button_border_color": "#000000",
+            "button_alignment": "center",
+            "full_width": false,
+            "section_padding": 40,
+            "hide_outside_eu": false
+          }
+        }
+      },
+      "block_order": [
+        "eu_widerruf_button_button_yiQFAi"
+      ],
+      "settings": {
+        "include_margins": true
+      }
+    },
     "custom_liquid_jhbRb7": {
       "type": "custom-liquid",
       "custom_css": [
@@ -138,6 +168,7 @@
     "custom_liquid_jhbRb7",
     "footer-slogan",
     "custom_liquid_49V99J",
+    "179588152294059621",
     "footer"
   ]
 }
