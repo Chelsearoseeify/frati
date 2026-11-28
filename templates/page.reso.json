@@ -1,14 +1,26 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "reso": {
       "type": "main-reso",
+      "disabled": true,
       "settings": {
         "heading": "Effettua qui il tuo reso",
         "heading_size": "h1",
+        "intro": "<p>Compila il modulo per richiedere il recesso dal tuo ordine. Riceverai subito una email di conferma con i dati della richiesta.</p>",
+        "note": "<p>I prodotti deperibili non sono soggetti al diritto di recesso. Il sistema ti indicherà l'esito nell'email di conferma.</p>",
+        "endpoint": "",
         "color_scheme": "scheme-1",
         "padding_top": 36,
-        "padding_bottom": 36,
-        "endpoint": ""
+        "padding_bottom": 36
       }
     }
   },
