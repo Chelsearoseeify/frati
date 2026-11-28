@@ -212,7 +212,7 @@
           "show_order_number_hint": true,
           "show_email_hint": true,
           "show_privacy_notice": true,
-          "done_button_action": "reset",
+          "done_button_action": "homepage",
           "done_button_url": ""
         }
       }
