@@ -145,7 +145,7 @@
     "blocks": {
       "4673782817859531333": {
         "type": "shopify://apps/avada-withdrawal-form/blocks/app-embed/019e7349-1624-7833-af1e-7486925c42df",
-        "disabled": true,
+        "disabled": false,
         "settings": {}
       }
     },
