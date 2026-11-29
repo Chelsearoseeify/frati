@@ -1,6 +1,15 @@
 {%- comment -%}
   Meta (Facebook) Pixel, ID 1168421386131317 (hardcoded, as provided by Meta).
   Rendered in layout/theme.liquid <head>.
+
+  Events:
+  - PageView: every page
+  - ViewContent: product pages
+  - AddToCart: fired from assets/product-form.js via window.metaPixel.trackAddToCart
+
+  content_ids use the Shopify variant ID.
+  Checkout events (InitiateCheckout, Purchase) are not tracked here: the Shopify
+  checkout does not render theme.liquid. Use the Meta app / Customer Events for those.
 {%- endcomment -%}
 <!-- Meta Pixel Code -->
 <script>
@@ -14,6 +23,33 @@ s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '1168421386131317');
 fbq('track', 'PageView');
+
+window.metaPixel = {
+  currency: {{ cart.currency.iso_code | json }},
+  trackAddToCart: function (item) {
+    if (!item || !item.variant_id) return;
+    var quantity = item.quantity || 1;
+    var unitPrice = (item.final_price != null ? item.final_price : item.price) / 100;
+    fbq('track', 'AddToCart', {
+      content_ids: [String(item.variant_id)],
+      content_name: item.product_title,
+      content_type: 'product',
+      contents: [{ id: String(item.variant_id), quantity: quantity }],
+      value: unitPrice * quantity,
+      currency: this.currency,
+    });
+  },
+};
+{%- if template.name == 'product' and product -%}
+  {%- assign meta_pixel_variant = product.selected_or_first_available_variant %}
+fbq('track', 'ViewContent', {
+  content_ids: [{{ meta_pixel_variant.id | json }}.toString()],
+  content_name: {{ product.title | json }},
+  content_type: 'product',
+  value: {{ meta_pixel_variant.price | divided_by: 100.0 }},
+  currency: {{ cart.currency.iso_code | json }},
+});
+{%- endif %}
 </script>
 <noscript><img height="1" width="1" style="display:none"
 src="https://www.facebook.com/tr?id=1168421386131317&ev=PageView&noscript=1"
