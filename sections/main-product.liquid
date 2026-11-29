@@ -508,6 +508,63 @@
                     show_pickup_availability: true
                   -%}
                 </div>
+                {%- assign disclosures = product.metafields.shopify.disclosure.value -%}
+                {%- if disclosures.size > 0 -%}
+                  {%- style -%}
+                    .product-disclosures {
+                      margin-top: 2rem;
+                      display: grid;
+                      gap: 1.2rem;
+                      grid-column: 1 / -1;
+                    }
+
+                    .product-disclosure {
+                      display: flex;
+                      align-items: flex-start;
+                      gap: 1rem;
+                      padding: 1.2rem 1.6rem;
+                      border: 1px solid rgba(var(--color-foreground), 0.2);
+                      font-size: 1.4rem;
+                      line-height: 1.5;
+                    }
+
+                    .product-disclosure img {
+                      flex-shrink: 0;
+                      width: 2rem;
+                      height: 2rem;
+                    }
+
+                    .product-disclosure__title {
+                      margin: 0 0 0.4rem;
+                      font-weight: 600;
+                    }
+
+                    .product-disclosure__content p {
+                      margin: 0;
+                    }
+                  {%- endstyle -%}
+                  <div class="product-disclosures">
+                    {%- for disclosure in disclosures -%}
+                      <div class="product-disclosure">
+                        {%- if disclosure.symbol != blank -%}
+                          <img
+                            src="{{ disclosure.symbol.value | image_url: width: 40 }}"
+                            alt=""
+                            width="20"
+                            height="20"
+                            loading="lazy"
+                          >
+                        {%- endif -%}
+                        <div>
+                          <p class="product-disclosure__title">{{ disclosure.title }}</p>
+                          {%- if disclosure.content != blank -%}
+                            <div class="product-disclosure__content rte">{{ disclosure.content | metafield_tag }}</div>
+                          {%- endif -%}
+                        </div>
+                      </div>
+                    {%- endfor -%}
+                  </div>
+                {%- endif -%}
               {%- when 'rating' -%}
                 {%- if product.metafields.reviews.rating.value != blank -%}
                   <div class="rating-wrapper">
@@ -778,6 +835,14 @@
               {%- endif %}
           {%- endcase -%}
         {%- endfor -%}
+        {%- if product.metafields.custom.perishability.value != blank -%}
+          <div class="product__details quick-add-hidden grid">
+            <h4 class="h4 inline-richtext grid__item product__details__heading">Deperibilità</h4>
+            <div class="grid__item product__details__content">
+              {{ product.metafields.custom.perishability.value }}
+            </div>
+          </div>
+        {%- endif -%}
       </div>
     </div>
 
