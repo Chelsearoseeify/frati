@@ -60,7 +60,11 @@ if (!customElements.get('product-form')) {
               soldOutMessage.classList.remove('hidden');
               this.error = true;
               return;
-            } else if (!this.cart) {
+            }
+
+            if (window.metaPixel) window.metaPixel.trackAddToCart(response);
+
+            if (!this.cart) {
               window.location = window.routes.cart_url;
               return;
             }
