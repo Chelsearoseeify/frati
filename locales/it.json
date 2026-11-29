@@ -118,6 +118,7 @@
   "products": {
     "product": {
       "add_to_cart": "Aggiungi al carrello",
+      "perishability": "Deperibilità",
       "description": "Descrizione",
       "on_sale": "In offerta",
       "quantity": {
