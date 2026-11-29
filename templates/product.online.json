@@ -95,6 +95,15 @@
             "content": "{{ product.metafields.custom.packaging | metafield_tag }}",
             "page": ""
           }
+        },
+        "collapsible_tab_LjRzgi": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Deperibilità",
+            "icon": "check_mark",
+            "content": "<p>{{ product.metafields.custom.deperibilita | metafield_tag }}</p>",
+            "page": ""
+          }
         }
       },
       "block_order": [
@@ -110,7 +119,8 @@
         "collapsible_tab_Jchztx",
         "collapsible_tab_NKYjda",
         "collapsible_tab_nWYgQU",
-        "collapsible_tab_C8R4qp"
+        "collapsible_tab_C8R4qp",
+        "collapsible_tab_LjRzgi"
       ],
       "settings": {
         "enable_sticky_info": false,
