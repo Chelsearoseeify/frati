@@ -835,14 +835,6 @@
               {%- endif %}
           {%- endcase -%}
         {%- endfor -%}
-        {%- if product.metafields.custom.perishability.value != blank -%}
-          <div class="product__details quick-add-hidden grid">
-            <h4 class="h4 inline-richtext grid__item product__details__heading">{{ 'products.product.perishability' | t }}</h4>
-            <div class="grid__item product__details__content">
-              {{ product.metafields.custom.perishability.value }}
-            </div>
-          </div>
-        {%- endif -%}
       </div>
     </div>
 

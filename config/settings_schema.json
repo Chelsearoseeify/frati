@@ -1437,6 +1437,24 @@
         "label": "t:settings_schema.cart.settings.cart_type.label"
       },
       {
+        "type": "header",
+        "content": "Ordine minimo per la spedizione"
+      },
+      {
+        "type": "number",
+        "id": "cart_minimum_order_it",
+        "label": "Minimo d'ordine Italia (€)",
+        "info": "Deve coincidere con la soglia delle tariffe di spedizione. 0 nasconde l'avviso.",
+        "default": 30
+      },
+      {
+        "type": "number",
+        "id": "cart_minimum_order_eu",
+        "label": "Minimo d'ordine UE (€)",
+        "info": "Usato per tutti i paesi diversi dall'Italia.",
+        "default": 50
+      },
+      {
         "type": "checkbox",
         "id": "show_vendor",
         "label": "t:settings_schema.cart.settings.show_vendor.label",

@@ -118,7 +118,6 @@
   "products": {
     "product": {
       "add_to_cart": "Add to cart",
-      "perishability": "Perishability",
       "choose_options": "Choose options",
       "choose_product_options": "Choose options for {{ product_name }}",
       "description": "Description",
@@ -305,6 +304,8 @@
       "caption": "Cart items",
       "remove_title": "Remove {{ title }}",
       "estimated_total": "Estimated total",
+      "minimum_order": "Minimum order for shipping: {{ italy }} to Italy, {{ eu }} to other EU countries.",
+      "minimum_order_remaining": "Add {{ amount }} more to reach the minimum order for shipping.",
       "new_estimated_total": "New estimated total",
       "note": "Order special instructions",
       "checkout": "Check out",

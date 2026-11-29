@@ -57,6 +57,9 @@ class CartNotification extends HTMLElement {
         id: 'cart-notification-button',
       },
       {
+        id: 'cart-minimum-order',
+      },
+      {
         id: 'cart-icon-bubble',
       },
     ];

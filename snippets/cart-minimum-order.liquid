@@ -1,0 +1,50 @@
+{%- comment -%}
+  Shows the minimum order amount required for shipping and, when the cart
+  is below the threshold for the visitor's country, how much is missing.
+  Thresholds come from theme settings (Cart > Minimum order), in euros.
+  Italy uses its own threshold; every other country uses the EU one.
+{%- endcomment -%}
+{%- liquid
+  assign min_it = settings.cart_minimum_order_it | times: 100
+  assign min_eu = settings.cart_minimum_order_eu | times: 100
+
+  if localization.country.iso_code == 'IT'
+    assign threshold = min_it
+  else
+    assign threshold = min_eu
+  endif
+
+  assign remaining = threshold | minus: cart.total_price
+
+  assign min_it_money = min_it | money_with_currency
+  assign min_eu_money = min_eu | money_with_currency
+  assign remaining_money = remaining | money_with_currency
+-%}
+{%- if min_it > 0 or min_eu > 0 -%}
+  {%- style -%}
+    .cart-minimum-order {
+      margin: 1.2rem 0;
+      font-size: 1.4rem;
+      line-height: 1.5;
+    }
+
+    .cart-minimum-order p {
+      margin: 0;
+    }
+
+    .cart-minimum-order__remaining {
+      margin-top: 0.4rem;
+      font-weight: 600;
+    }
+  {%- endstyle -%}
+  <div class="cart-minimum-order">
+    <p class="cart-minimum-order__info">
+      {{- 'sections.cart.minimum_order' | t: italy: min_it_money, eu: min_eu_money -}}
+    </p>
+    {%- if cart.item_count > 0 and remaining > 0 -%}
+      <p class="cart-minimum-order__remaining">
+        {{- 'sections.cart.minimum_order_remaining' | t: amount: remaining_money -}}
+      </p>
+    {%- endif -%}
+  </div>
+{%- endif -%}

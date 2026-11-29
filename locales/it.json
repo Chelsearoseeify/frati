@@ -118,7 +118,6 @@
   "products": {
     "product": {
       "add_to_cart": "Aggiungi al carrello",
-      "perishability": "Deperibilità",
       "description": "Descrizione",
       "on_sale": "In offerta",
       "quantity": {
@@ -319,6 +318,8 @@
         "paragraph_html": "<a href=\"{{ link }}\" class=\"link underlined-link\">Accedi<\/a> per un check-out più veloce."
       },
       "estimated_total": "Totale stimato",
+      "minimum_order": "Ordine minimo per la spedizione: {{ italy }} in Italia, {{ eu }} negli altri paesi UE.",
+      "minimum_order_remaining": "Aggiungi ancora {{ amount }} per raggiungere il minimo d'ordine per la spedizione.",
       "new_estimated_total": "Nuovo totale stimato"
     },
     "footer": {
