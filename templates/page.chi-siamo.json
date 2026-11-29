@@ -505,6 +505,12 @@
         "stack_images_on_mobile": true,
         "show_text_below": true
       }
+    },
+    "17958867149c70cc3a": {
+      "type": "apps",
+      "settings": {
+        "include_margins": true
+      }
     }
   },
   "order": [
@@ -522,6 +528,7 @@
     "timeline_element_GcxJij",
     "timeline_element_tYBnmp",
     "timeline_element_rrTiee",
-    "image_banner_DPL6CX"
+    "image_banner_DPL6CX",
+    "17958867149c70cc3a"
   ]
 }
