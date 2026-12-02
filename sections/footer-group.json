@@ -57,16 +57,10 @@
         "padding_bottom": 36
       }
     },
-    "custom_liquid_49V99J": {
-      "type": "custom-liquid",
-      "custom_css": [
-        ".divider {margin: auto; border-top: 1px solid rgba(var(--color-foreground), 1); width: 96%; height: 20px;}"
-      ],
+    "179588152294059621": {
+      "type": "apps",
       "settings": {
-        "custom_liquid": "<div class=\"reso-link\" style=\"text-align:center;padding:20px 0\"><a class=\"button button--secondary\" href=\"/pages/reso\">Effettua qui il tuo reso</a></div>\n<div class=\"divider\">\n</div>",
-        "color_scheme": "",
-        "padding_top": 0,
-        "padding_bottom": 0
+        "include_margins": true
       }
     },
     "footer": {
@@ -137,7 +131,6 @@
   "order": [
     "custom_liquid_jhbRb7",
     "footer-slogan",
-    "custom_liquid_49V99J",
     "179588152294059621",
     "footer"
   ]
